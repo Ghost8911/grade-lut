@@ -97,3 +97,85 @@ body {
   font-size: 12px;
   letter-spacing: 0.18em;
 }
+
+.app {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: 100%;
+  height: 100%;
+  padding: 16px 24px 20px;
+  gap: 12px;
+}
+
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.led.red {
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(215, 25, 33, 0.85);
+}
+
+.led.on {
+  background: var(--glyph);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+}
+
+.led.pulse {
+  animation: ledPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes ledPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.top-bar {
+  display: flex;
+  justify-content: center;
+}
+
+.top-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 14px;
+  border-radius: var(--radius-pill);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.divider {
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+}
+
+.res-badge {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
