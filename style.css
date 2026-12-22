@@ -244,3 +244,44 @@ body {
   min-width: 0;
   min-height: 0;
 }
+.viewport-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: rgba(12, 12, 15, 0.65);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.glyph-strip {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+  pointer-events: none;
+}
+
+.viewport-frame.glyph-flash .glyph-strip {
+  background: var(--glyph);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
+}
+
+.glyph-top { top: 4px; left: 28%; right: 28%; height: 2px; }
+.glyph-bottom { bottom: 4px; left: 28%; right: 28%; height: 2px; }
+.glyph-left { left: 4px; top: 28%; bottom: 28%; width: 2px; }
+.glyph-right { right: 4px; top: 28%; bottom: 28%; width: 2px; }
+
+.bracket {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: rgba(255, 255, 255, 0.38);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+}
