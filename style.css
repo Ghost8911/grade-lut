@@ -47,3 +47,53 @@ body {
   pointer-events: none;
   z-index: 0;
 }
+
+.chassis-stamp {
+  position: fixed;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+
+.stamp-tl { top: 14px; left: 18px; }
+.stamp-tr { top: 14px; right: 18px; }
+.stamp-bl { bottom: 14px; left: 18px; }
+.stamp-br { bottom: 14px; right: 18px; }
+
+.drop-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 8, 10, 0.78);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 50;
+}
+
+.drop-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drop-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 28px;
+  border: 1px dashed var(--border-hi);
+  border-radius: var(--radius-card);
+  background: var(--surface-solid);
+}
+
+.dot-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
