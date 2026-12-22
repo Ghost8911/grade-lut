@@ -31,3 +31,32 @@
         <span class="divider"></span>
         <span class="res-badge mono" id="resBadge">1920 × 1080</span>
         <span class="divider"></span>
+
+        <button class="icon-btn" id="uploadBtn" title="Load Image / Video">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+        </button>
+        <input type="file" id="fileInput" accept="image/*,video/*" hidden />
+
+        <button class="icon-btn" id="soundBtn" title="Toggle Glyph Sound">
+          <svg id="soundIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+
+        <button class="icon-btn active" id="drawerToggle" title="Toggle Inspector">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="12" /><line x1="12" y1="8" x2="12" y2="3" />
+            <line x1="20" y1="21" x2="20" y2="16" /><line x1="20" y1="12" x2="20" y2="3" />
+          </svg>
+        </button>
+
+        <button class="export-btn" id="exportBtn">Export</button>
+      </div>
+    </header>
