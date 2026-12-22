@@ -80,3 +80,26 @@
           </div>
         </div>
       </section>
+
+      <aside class="inspector glass" id="inspector">
+        <div class="bento-module">
+          <div class="module-head">
+            <span class="module-title dot-font">HISTOGRAM // LUMA</span>
+            <span class="led" id="ledHisto"></span>
+          </div>
+          <canvas id="histoCanvas" width="220" height="52"></canvas>
+        </div>
+
+        <div class="bento-module" data-module="exposure">
+          <div class="module-head">
+            <span class="module-title dot-font">EXPOSURE</span>
+            <span class="led" id="ledExposure"></span>
+          </div>
+          <div class="control-row">
+            <div class="control-label">
+              <span class="lbl" data-reset="exposure">Exposure</span>
+              <span class="val mono" id="val-exposure">0.00</span>
+            </div>
+            <input type="range" id="sl-exposure" min="-2" max="2" step="0.01" value="0" />
+          </div>
+        </div>
