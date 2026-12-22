@@ -60,3 +60,23 @@
         <button class="export-btn" id="exportBtn">Export</button>
       </div>
     </header>
+
+    <main class="workspace">
+      <section class="stage-wrap">
+        <div class="viewport-frame" id="viewportFrame">
+          <div class="glyph-strip glyph-top"></div>
+          <div class="glyph-strip glyph-bottom"></div>
+          <div class="glyph-strip glyph-left"></div>
+          <div class="glyph-strip glyph-right"></div>
+
+          <span class="bracket tl"></span>
+          <span class="bracket tr"></span>
+          <span class="bracket bl"></span>
+          <span class="bracket br"></span>
+
+          <div class="canvas-shell">
+            <canvas id="glCanvas"></canvas>
+            <span class="bypass-badge mono" id="bypassBadge">RAW BYPASS</span>
+          </div>
+        </div>
+      </section>
