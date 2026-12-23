@@ -215,4 +215,4 @@ const uniforms = {
   bypass: gl.getUniformLocation(program, 'u_bypass'),
 };
 
-const LUT_MAP = { none: 0, kodak: 1, fuji: 2, teal: 3, mono: 4, portra: 5 }
+const LUT_MAP = { none: 0, kodak: 1, fuji: 2, teal: 3, mono: 4, portra: 5 };
