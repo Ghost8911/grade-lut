@@ -164,3 +164,55 @@ const FRAG_SRC = `
   }
 `;
 
+function compileShader(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  return s;
+}
+
+const program = gl.createProgram();
+gl.attachShader(program, compileShader(gl.VERTEX_SHADER, VERT_SRC));
+gl.attachShader(program, compileShader(gl.FRAGMENT_SHADER, FRAG_SRC));
+gl.linkProgram(program);
+gl.useProgram(program);
+
+// Fullscreen quad
+const quad = new Float32Array([
+  -1, -1, 0, 1,
+   1, -1, 1, 1,
+  -1,  1, 0, 0,
+   1,  1, 1, 0,
+]);
+
+const buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, quad, gl.STATIC_DRAW);
+
+const aPos = gl.getAttribLocation(program, 'a_pos');
+const aUv = gl.getAttribLocation(program, 'a_uv');
+gl.enableVertexAttribArray(aPos);
+gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 16, 0);
+gl.enableVertexAttribArray(aUv);
+gl.vertexAttribPointer(aUv, 2, gl.FLOAT, false, 16, 8);
+
+const tex = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, tex);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+const uniforms = {
+  exposure: gl.getUniformLocation(program, 'u_exposure'),
+  contrast: gl.getUniformLocation(program, 'u_contrast'),
+  saturation: gl.getUniformLocation(program, 'u_saturation'),
+  temperature: gl.getUniformLocation(program, 'u_temperature'),
+  tint: gl.getUniformLocation(program, 'u_tint'),
+  grain: gl.getUniformLocation(program, 'u_grain'),
+  time: gl.getUniformLocation(program, 'u_time'),
+  lut: gl.getUniformLocation(program, 'u_lut'),
+  bypass: gl.getUniformLocation(program, 'u_bypass'),
+};
+
+const LUT_MAP = { none: 0, kodak: 1, fuji: 2, teal: 3, mono: 4, portra: 5 };
