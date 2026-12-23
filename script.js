@@ -67,3 +67,100 @@ function flashGlyph() {
   clearTimeout(glyphTimer);
   glyphTimer = setTimeout(() => viewportFrame.classList.remove('glyph-flash'), 160);
 }
+
+// --- WebGL setup ---
+const gl = glCanvas.getContext('webgl', { preserveDrawingBuffer: true });
+
+const VERT_SRC = `
+  attribute vec2 a_pos;
+  attribute vec2 a_uv;
+  varying vec2 v_uv;
+  void main() {
+    v_uv = a_uv;
+    gl_Position = vec4(a_pos, 0.0, 1.0);
+  }
+`;
+
+const FRAG_SRC = `
+  precision mediump float;
+  varying vec2 v_uv;
+  uniform sampler2D u_tex;
+  uniform float u_exposure;
+  uniform float u_contrast;
+  uniform float u_saturation;
+  uniform float u_temperature;
+  uniform float u_tint;
+  uniform float u_grain;
+  uniform float u_time;
+  uniform int u_lut;
+  uniform int u_bypass;
+
+  float hash(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+  }
+
+  vec3 applyLut(vec3 c, int lut) {
+    if (lut == 1) {
+      // KODAK 2383
+      c = pow(max(c, 0.0), vec3(1.06, 1.02, 0.96));
+      c.r += 0.03 * c.r;
+      c.b -= 0.02 * (1.0 - c.b);
+    } else if (lut == 2) {
+      // FUJI 400H
+      c = pow(max(c, 0.0), vec3(0.98, 0.96, 1.0));
+      c.g += 0.03;
+      c.b += 0.02;
+    } else if (lut == 3) {
+      // TEAL // ORANGE
+      float luma = dot(c, vec3(0.299, 0.587, 0.114));
+      vec3 shadows = vec3(0.0, 0.06, 0.09);
+      vec3 highlights = vec3(0.08, 0.03, -0.05);
+      c += mix(shadows, highlights, smoothstep(0.2, 0.8, luma));
+    } else if (lut == 4) {
+      // MONO 01
+      float g = dot(c, vec3(0.299, 0.587, 0.114));
+      g = (g - 0.5) * 1.18 + 0.5;
+      c = vec3(g);
+    } else if (lut == 5) {
+      // PORTRA 800
+      c = pow(max(c, 0.0), vec3(0.96, 0.98, 1.02));
+      c.r += 0.025;
+      c.g += 0.01;
+    }
+    return clamp(c, 0.0, 1.0);
+  }
+
+  void main() {
+    vec4 tex = texture2D(u_tex, v_uv);
+    vec3 c = tex.rgb;
+
+    if (u_bypass == 0) {
+      // Exposure (EV)
+      c *= pow(2.0, u_exposure);
+
+      // Temperature & Tint
+      c.r += u_temperature * 0.18;
+      c.b -= u_temperature * 0.18;
+      c.g += u_tint * 0.15;
+
+      // Contrast
+      c = (c - 0.5) * (1.0 + u_contrast * 0.8) + 0.5;
+
+      // Saturation
+      float luma = dot(c, vec3(0.299, 0.587, 0.114));
+      c = mix(vec3(luma), c, 1.0 + u_saturation);
+
+      // LUT preset
+      c = applyLut(clamp(c, 0.0, 1.0), u_lut);
+
+      // Film grain
+      if (u_grain > 0.001) {
+        float n = hash(v_uv * 1024.0 + u_time) - 0.5;
+        c += n * u_grain * 0.16;
+      }
+    }
+
+    gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
+  }
+`;
+
