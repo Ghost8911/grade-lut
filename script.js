@@ -277,3 +277,73 @@ function startLoop() {
   };
   rafId = requestAnimationFrame(loop);
 }
+
+// --- Default procedural test card ---
+function loadDefaultCard() {
+  const c = document.createElement('canvas');
+  c.width = 1280;
+  c.height = 720;
+  const ctx = c.getContext('2d');
+
+  const g = ctx.createLinearGradient(0, 0, c.width, c.height);
+  g.addColorStop(0, '#10141c');
+  g.addColorStop(0.5, '#2b3240');
+  g.addColorStop(1, '#d97a4a');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, c.width, c.height);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.08)';
+  ctx.beginPath();
+  ctx.arc(640, 360, 210, 0, Math.PI * 2);
+  ctx.fill();
+
+  const swatches = ['#d71921', '#f2a65a', '#e8e8ec', '#4e8098', '#1b1d24'];
+  swatches.forEach((col, i) => {
+    ctx.fillStyle = col;
+    ctx.fillRect(465 + i * 74, 330, 56, 60);
+  });
+
+  glCanvas.width = c.width;
+  glCanvas.height = c.height;
+  resBadge.textContent = `${c.width} × ${c.height}`;
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+  renderFrame();
+}
+
+function loadFile(file) {
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+
+  if (file.type.startsWith('video/')) {
+    const vid = document.createElement('video');
+    vid.src = url;
+    vid.loop = true;
+    vid.muted = true;
+    vid.playsInline = true;
+    vid.onloadedmetadata = () => {
+      mediaEl = vid;
+      glCanvas.width = vid.videoWidth;
+      glCanvas.height = vid.videoHeight;
+      resBadge.textContent = `${vid.videoWidth} × ${vid.videoHeight}`;
+      vid.play();
+      flashGlyph();
+      startLoop();
+    };
+  } else if (file.type.startsWith('image/')) {
+    const img = new Image();
+    img.onload = () => {
+      mediaEl = img;
+      glCanvas.width = img.naturalWidth;
+      glCanvas.height = img.naturalHeight;
+      resBadge.textContent = `${img.naturalWidth} × ${img.naturalHeight}`;
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      flashGlyph();
+      startLoop();
+    };
+    img.src = url;
+  }
+}
+
+loadDefaultCard();
