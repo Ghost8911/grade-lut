@@ -216,3 +216,64 @@ const uniforms = {
 };
 
 const LUT_MAP = { none: 0, kodak: 1, fuji: 2, teal: 3, mono: 4, portra: 5 };
+
+// --- Render & histogram ---
+const sampleCanvas = document.createElement('canvas');
+sampleCanvas.width = 64;
+sampleCanvas.height = 36;
+const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
+let mediaEl = null;
+let rafId = null;
+
+function drawHistogram() {
+  sampleCtx.drawImage(glCanvas, 0, 0, sampleCanvas.width, sampleCanvas.height);
+  const { data } = sampleCtx.getImageData(0, 0, sampleCanvas.width, sampleCanvas.height);
+  const bins = new Uint32Array(64);
+  for (let i = 0; i < data.length; i += 4) {
+    const luma = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+    bins[Math.min(63, Math.floor((luma / 255) * 64))]++;
+  }
+  const max = Math.max(...bins, 1);
+  const w = histoCanvas.width;
+  const h = histoCanvas.height;
+  histoCtx.clearRect(0, 0, w, h);
+  histoCtx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+  const bw = w / 64;
+  for (let i = 0; i < 64; i++) {
+    const bh = (bins[i] / max) * (h - 6);
+    histoCtx.fillRect(i * bw, h - bh, bw - 0.5, bh);
+  }
+  document.getElementById('ledHisto').classList.add('on');
+}
+
+function renderFrame(time = 0) {
+  if (mediaEl && mediaEl.tagName === 'VIDEO' && mediaEl.readyState >= 2) {
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mediaEl);
+  }
+
+  gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+  gl.uniform1f(uniforms.exposure, state.exposure);
+  gl.uniform1f(uniforms.contrast, state.contrast / 100);
+  gl.uniform1f(uniforms.saturation, state.saturation / 100);
+  gl.uniform1f(uniforms.temperature, state.temperature / 100);
+  gl.uniform1f(uniforms.tint, state.tint / 100);
+  gl.uniform1f(uniforms.grain, state.grain / 100);
+  gl.uniform1f(uniforms.time, (time * 0.001) % 100);
+  gl.uniform1i(uniforms.lut, LUT_MAP[state.lut] || 0);
+  gl.uniform1i(uniforms.bypass, state.bypass ? 1 : 0);
+
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  drawHistogram();
+}
+
+function startLoop() {
+  cancelAnimationFrame(rafId);
+  const loop = (t) => {
+    renderFrame(t);
+    if ((mediaEl && mediaEl.tagName === 'VIDEO') || state.grain > 0) {
+      rafId = requestAnimationFrame(loop);
+    }
+  };
+  rafId = requestAnimationFrame(loop);
+}
