@@ -461,3 +461,44 @@ input[type="range"]::-moz-range-thumb {
   cursor: pointer;
   transition: all 0.15s ease;
 }
+
+.reset-all-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: rgba(215, 25, 33, 0.14);
+}
+
+.lut-dock-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.lut-dock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.lut-chip {
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lut-chip:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
